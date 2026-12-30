@@ -1,0 +1,19 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "PurrFanity",
+	"Description": "A free, easy to use profanity filter. Mask, swap or block words in chat, player names and lobby titles, in several languages.",
+	"Category": "Other",
+	"CreatedBy": "s1ckboy.-",
+	"CreatedByURL": "https://github.com/s1ckboii",
+	"DocsURL": "https://github.com/s1ckboii/PurrFanity-Unreal",
+	"CanContainContent": false,
+	"Modules": [
+		{
+			"Name": "PurrFanity",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
