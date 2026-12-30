@@ -292,14 +292,15 @@ The built-in lists live in [PurrFanity Core](https://github.com/s1ckboii/PurrFan
 
 | Call | Clean | `BITCH` | 3 matches | Blocked |
 |---|---|---|---|---|
-| `Filter` | | | | |
-| `TryFilter` | | | | |
-| `Contains`, `ContainsCategories` | | | | |
-| `Check` | | | | |
+| `Filter` | 11.30 µs | 1.23 µs | 18.25 µs | 1.12 µs |
+| `TryFilter` | 11.70 µs | 1.16 µs | 17.88 µs | 1.09 µs |
+| `Contains` | 11.46 µs | 1.08 µs | 6.35 µs | 1.08 µs |
+| `ContainsCategories` | 11.37 µs | 1.07 µs | 17.28 µs | 1.11 µs |
+| `Check` | 11.92 µs | 1.43 µs | 18.88 µs | 1.35 µs |
 
-3 matches is `this fucking game is shit and you are a bitch lol`. Measured per call in Unreal Engine with every built-in language loaded.
+Clean is `gg well played everyone, see you next round`, 3 matches is `this fucking game is shit and you are a bitch lol`. Time per call, measured in the Unreal Engine 5.9 editor with every built-in language loaded. `Contains` stops at the first match.
 
-- Loading every built-in language allocates about  KB once. The words are kept in a few flat arrays, and the lists are read in place.
+- Loading every built-in language takes about 12 ms, once.
 - After loading, filtering is safe from any thread.
 
 ## Working on the plugin

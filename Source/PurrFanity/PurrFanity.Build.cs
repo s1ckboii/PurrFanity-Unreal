@@ -6,7 +6,7 @@ using UnrealBuildTool;
 public class PurrFanity : ModuleRules
 {
     // Oldest Core this plugin works with
-    private const string CoreRequired = "0.4.5";
+    private const string CoreRequired = "0.5.0";
     private const string CoreUrl = "https://github.com/s1ckboii/PurrFanity-Core/archive/refs/heads/";
 
     // Set to a PurrFanity-Core folder to use that instead of downloading, for working on Core
@@ -184,7 +184,7 @@ public class PurrFanity : ModuleRules
         return File.Exists(path) ? File.ReadAllText(path).Trim() : null;
     }
 
-    // "version": "0.4.5" from package.json
+    // "version": "0.5.0" from package.json
     private static string ReadVersion(string path)
     {
         string text = ReadFile(path);

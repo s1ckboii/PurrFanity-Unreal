@@ -30,11 +30,18 @@ namespace ProfanityText
 		return PurrFanity::String(View(Text));
 	}
 
-	// Reuses To's memory
+	// Reuses To's memory. One more character for the terminating zero, so appending never grows it again
 	inline void Write(const PurrFanity::String& From, FString& To)
 	{
 		int32 Length = static_cast<int32>(From.size());
-		To.Reset(Length);
+
+		if (Length == 0)
+		{
+			To.Reset();
+			return;
+		}
+
+		To.Reset(Length + 1);
 		To.AppendChars(reinterpret_cast<const TCHAR*>(From.data()), Length);
 	}
 
