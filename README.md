@@ -284,11 +284,23 @@ How it decides is in [WordLists.md](https://github.com/s1ckboii/PurrFanity-Core/
 
 With Detect Evasion off, only words typed as listed are caught, case and accents aside. The built-in lists are a starting point: some entries are ordinary words somewhere, which Allowed Words lets through. The filter reads words, not intent, so it can't tell an insult from the same word used innocently beyond allowed phrases.
 
-After loading, filtering is safe from any thread.
-
 ## Adding a language
 
 The built-in lists live in [PurrFanity Core](https://github.com/s1ckboii/PurrFanity-Core), so a language added there works in every engine. Copy the `en` folder in `Runtime/Resources/PurrFanity/WordLists/`, rename it to the language code, delete its `regions.txt`, replace the words, try them with a [language folder of your own](#your-own-words), and open a pull request against Core's `dev`. The files are described in [WordLists.md](https://github.com/s1ckboii/PurrFanity-Core/blob/release/Documentation~/WordLists.md), regions in [Regions](https://github.com/s1ckboii/PurrFanity-Core/blob/release/Documentation~/WordLists.md#regions).
+
+## Performance
+
+| Call | Clean | `BITCH` | 3 matches | Blocked |
+|---|---|---|---|---|
+| `Filter` | | | | |
+| `TryFilter` | | | | |
+| `Contains`, `ContainsCategories` | | | | |
+| `Check` | | | | |
+
+3 matches is `this fucking game is shit and you are a bitch lol`. Measured per call in Unreal Engine with every built-in language loaded.
+
+- Loading every built-in language allocates about  KB once. The words are kept in a few flat arrays, and the lists are read in place.
+- After loading, filtering is safe from any thread.
 
 ## Working on the plugin
 
