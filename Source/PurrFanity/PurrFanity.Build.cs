@@ -227,12 +227,12 @@ public class PurrFanity : ModuleRules
     // Through reflection, Build.cs files only get a few of .NET's assemblies to compile against
     private static byte[] Download(string url)
     {
-        Type type = Type.GetType("System.Net.Http.HttpClient, System.Net.Http", true);
+        System.Type type = System.Type.GetType("System.Net.Http.HttpClient, System.Net.Http", true);
         object client = Activator.CreateInstance(type);
 
         try
         {
-            MethodInfo get = type.GetMethod("GetByteArrayAsync", new Type[] { typeof(string) });
+            MethodInfo get = type.GetMethod("GetByteArrayAsync", new System.Type[] { typeof(string) });
             object task = get.Invoke(client, new object[] { url });
             return (byte[])task.GetType().GetProperty("Result").GetValue(task);
         }
@@ -244,8 +244,8 @@ public class PurrFanity : ModuleRules
 
     private static void Unzip(string zip, string folder)
     {
-        Type type = Type.GetType("System.IO.Compression.ZipFile, System.IO.Compression.ZipFile", true);
-        MethodInfo extract = type.GetMethod("ExtractToDirectory", new Type[] { typeof(string), typeof(string) });
+        System.Type type = System.Type.GetType("System.IO.Compression.ZipFile, System.IO.Compression.ZipFile", true);
+        MethodInfo extract = type.GetMethod("ExtractToDirectory", new System.Type[] { typeof(string), typeof(string) });
         extract.Invoke(null, new object[] { zip, folder });
     }
 
